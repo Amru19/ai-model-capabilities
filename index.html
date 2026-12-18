@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive visual map of notable AI models and their specialties.">
+  <title>AI Model Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AI Model Atlas home">
+      <span class="brand-mark">AI</span>
+      <span>Model Atlas</span>
+    </a>
+    <a class="github-button" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
+      <span>GitHub</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .7Z"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> Curated landscape · Snapshot: July 2025</div>
+      <h1>Find the right AI<br><em>for the right task.</em></h1>
+      <p>Explore notable language, multimodal, image, and video models—from recent releases back to the models that shaped the field.</p>
+      <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <section class="controls" aria-label="Model filters">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="searchInput" type="search" placeholder="Search models, providers, strengths…" autocomplete="off">
+      </label>
+      <div class="filter-row" id="filterRow"></div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="kicker">The landscape</p>
+        <h2 id="resultHeading">Notable models</h2>
+      </div>
+      <div class="sort-control">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="newest">Latest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="timeline" id="timeline"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <strong>No models found</strong>
+      <span>Try another search or filter.</span>
+    </div>
+  </main>
+
+  <footer>
+    <p>A curated visual guide, not a live rankings or benchmark database.</p>
+    <p>Model availability and strengths change. Verify current capabilities with providers. Snapshot based on public information available through July 2025.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
